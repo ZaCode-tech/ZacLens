@@ -1,360 +1,439 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZacScan Pro | A Inteligência Artificial Visual para o seu Comércio</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Orbitron & Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        tech: ['Orbitron', 'sans-serif'],
-                    },
-                    colors: {
-                        cyber: {
-                            dark: '#030712',
-                            card: '#0b132b',
-                            neon: '#00f2fe',
-                            accent: '#4facfe',
-                            glow: 'rgba(0, 242, 254, 0.15)'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .glow-box {
-            box-shadow: 0 0 25px rgba(0, 242, 254, 0.12);
-            border: 1px solid rgba(0, 242, 254, 0.2);
-        }
-        .glow-box:hover {
-            box-shadow: 0 0 35px rgba(0, 242, 254, 0.3);
-            border-color: rgba(0, 242, 254, 0.5);
-        }
-        .text-glow {
-            text-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
-        }
-        .bg-grid {
-            background-image: radial-gradient(rgba(0, 242, 254, 0.08) 1px, transparent 1px);
-            background-size: 30px 30px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KOVA Studio — Vestuário técnico urbano, camisetas de alta gramatura, jaquetas corta-vento e acessórios essenciais com pedido rápido via WhatsApp." />
+  <meta property="og:title" content="KOVA Studio | Essenciais Urbanos & Vestuário Técnico" />
+  <meta property="og:description" content="Peças construídas para durar além da estação. Monte sua sacola e finalize seu pedido direto no WhatsApp." />
+  <meta property="og:type" content="website" />
+  <title>KOVA Studio | Essenciais Urbanos &amp; Vestuário Técnico</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/style.css" />
 </head>
-<body class="bg-cyber-dark text-gray-100 font-sans selection:bg-cyber-neon selection:text-black bg-grid overflow-x-hidden">
+<body>
+  <!-- Barra de Aviso Superior -->
+  <div class="announcement-bar" role="region" aria-label="Aviso promocional">
+    <p>Frete grátis para todo o Brasil em pedidos acima de <strong>R$ 299</strong> &bull; Despacho em até 24h úteis</p>
+  </div>
 
-    <!-- HEADER / NAVBAR -->
-    <header class="fixed top-0 left-0 w-0 z-50 w-full bg-cyber-dark/80 backdrop-blur-md border-b border-gray-800">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center glow-box">
-                    <i class="fa-solid fa-eye text-black font-bold text-lg"></i>
-                </div>
-                <span class="font-tech text-2xl font-bold tracking-wider text-white">ZAC<span class="text-cyber-neon">SCAN</span></span>
+  <!-- Cabeçalho Principal -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="KOVA Studio Início">
+        KOVA<span class="accent-dot">.</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <a href="#catalogo" class="nav-link">Catálogo</a>
+        <a href="#diferenciais" class="nav-link">Engenharia Têxtil</a>
+        <a href="#como-funciona" class="nav-link">Como Comprar</a>
+        <a href="#faq" class="nav-link">Dúvidas</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Abrir sacola de compras" aria-controls="cartDrawer" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-trigger-label">Sacola</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-controls="mainNav" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="eyebrow">COLEÇÃO CÁPSULA 04 // ESSENCIAIS URBANOS</span>
+          <h1>Peças construídas para durar além da estação.</h1>
+          <p class="hero-subtitle">
+            Tecidos tecnológicos de alta gramatura, cortes arquitetônicos e acabamento limpo para quem atravessa a rotina urbana sem abrir mão de mobilidade e conforto térmico.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#catalogo" class="btn btn-primary">Explorar Catálogo</a>
+            <button type="button" class="btn btn-secondary" id="consultantWhatsappBtn">
+              Falar com Consultor
+            </button>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-value">240g/m²</span>
+              <span class="metric-label">Algodão Egípcio Encorpado</span>
             </div>
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
-                <a href="#recursos" class="hover:text-cyber-neon transition">Tecnologia</a>
-                <a href="#ia" class="hover:text-cyber-neon transition">Reconhecimento por Foto</a>
-                <a href="#reposicao" class="hover:text-cyber-neon transition">Reposição & Estoque</a>
-                <a href="#beneficios" class="hover:text-cyber-neon transition">Para sua Empresa</a>
-            </nav>
-            <div>
-                <a href="https://wa.me/5521982814880?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20sistema%20ZacScan" target="_blank" class="bg-gradient-to-r from-cyan-500 to-blue-600 text-black font-tech font-bold px-5 py-2.5 rounded-lg text-sm hover:opacity-90 transition glow-box flex items-center space-x-2">
-                    <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span>Fale Conosco</span>
-                </a>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">DWR Tech</span>
+              <span class="metric-label">Repelência a respingos</span>
             </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">5% OFF</span>
+              <span class="metric-label">Pagamento via Pix</span>
+            </div>
+          </div>
         </div>
-    </header>
 
-    <!-- HERO SECTION -->
-    <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 flex items-center justify-center">
-        <div class="absolute inset-0 bg-gradient-to-b from-cyan-950/20 via-transparent to-transparent pointer-events-none"></div>
-        <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
-            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-xs font-tech tracking-wide mb-6">
-                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                <span>SISTEMA DE VISÃO COMPUTACIONAL AVANÇADA</span>
+        <div class="hero-showcase reveal" aria-label="Especificação visual da coleção">
+          <div class="showcase-card">
+            <div class="showcase-top">
+              <span class="mono-tag">SPEC // KV-04-CORE</span>
+              <span class="status-pill">Em Estoque</span>
             </div>
-            <h1 class="font-tech text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-6 uppercase leading-tight">
-                Esqueça o Código de Barras. <br><span class="text-cyber-neon text-glow">O Futuro é Visual.</span>
-            </h1>
-            <p class="max-w-3xl mx-auto text-lg md:text-xl text-gray-400 mb-10 font-light">
-                Cansado de perder vendas e tempo porque o produto não tem etiqueta, o código de barras sumiu ou ninguém sabe o nome do item? Conheça a tecnologia que identifica qualquer produto em frações de segundo através da própria estrutura física, dimensões e cores.
-            </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="https://wa.me/5521982814880?text=Quero%20revolucionar%20o%20estoque%20da%20minha%20loja%20com%20o%20ZacScan" target="_blank" class="w-full sm:w-auto bg-cyber-neon text-gray-950 font-tech font-bold px-8 py-4 rounded-xl text-base hover:bg-white transition shadow-lg shadow-cyan-500/20 flex items-center justify-center space-x-3">
-                    <i class="fa-solid fa-bolt text-xl"></i>
-                    <span>TRANSFORMAR MEU NEGÓCIO</span>
-                </a>
-                <a href="#ia" class="w-full sm:w-auto bg-cyber-card border border-gray-700 text-white font-tech font-bold px-8 py-4 rounded-xl text-base hover:border-cyan-500 transition flex items-center justify-center space-x-2">
-                    <i class="fa-solid fa-play text-xs text-cyber-neon"></i>
-                    <span>VER DEMONSTRAÇÃO</span>
-                </a>
+            <div class="showcase-visual">
+              <svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama técnico de jaqueta modular KOVA">
+                <defs>
+                  <linearGradient id="jacketGrad" x1="60" y1="30" x2="300" y2="250" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#272E3D"/>
+                    <stop offset="100%" stop-color="#141820"/>
+                  </linearGradient>
+                  <pattern id="techGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#232936" stroke-width="0.8"/>
+                  </pattern>
+                </defs>
+                <rect width="360" height="280" rx="12" fill="url(#techGrid)"/>
+                <circle cx="180" cy="140" r="96" stroke="#00E599" stroke-opacity="0.18" stroke-dasharray="4 4"/>
+                <!-- Silhueta Jaqueta Técnica -->
+                <path d="M136 46L160 36H200L224 46L278 78L258 128L234 114V234H126V114L102 128L82 78L136 46Z" fill="url(#jacketGrad)" stroke="#495469" stroke-width="2"/>
+                <!-- Gola Alta -->
+                <path d="M154 36L180 54L206 36" stroke="#00E599" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Zíper Central -->
+                <line x1="180" y1="54" x2="180" y2="234" stroke="#00E599" stroke-width="2" stroke-dasharray="6 3"/>
+                <!-- Bolsos Frontais -->
+                <rect x="138" y="142" width="30" height="44" rx="4" stroke="#687691" stroke-width="1.5"/>
+                <rect x="192" y="142" width="30" height="44" rx="4" stroke="#687691" stroke-width="1.5"/>
+                <!-- Marcadores Técnicos -->
+                <circle cx="234" cy="96" r="4" fill="#00E599"/>
+                <line x1="238" y1="96" x2="296" y2="72" stroke="#00E599" stroke-width="1.2"/>
+                <text x="248" y="64" fill="#9AA4B2" font-family="JetBrains Mono, monospace" font-size="10">RIPSTOP 3L</text>
+                <circle cx="126" cy="176" r="4" fill="#00E599"/>
+                <line x1="122" y1="176" x2="54" y2="196" stroke="#00E599" stroke-width="1.2"/>
+                <text x="34" y="212" fill="#9AA4B2" font-family="JetBrains Mono, monospace" font-size="10">COSTURA SELADA</text>
+              </svg>
             </div>
-
-            <!-- HUD MOCKUP PREVIEW -->
-            <div class="mt-16 relative max-w-5xl mx-auto rounded-2xl p-3 bg-gradient-to-b from-cyan-500/20 to-transparent glow-box">
-                <div class="bg-cyber-card rounded-xl overflow-hidden border border-gray-800 p-6 md:p-10 text-left relative">
-                    <div class="absolute top-4 right-4 flex space-x-2">
-                        <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
-                        <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-                        <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
-                    </div>
-                    <div class="flex items-center space-x-3 mb-6">
-                        <i class="fa-solid fa-microchip text-cyber-neon text-2xl"></i>
-                        <span class="font-tech text-sm tracking-widest text-cyan-400">ZACSCAN NEURAL HUD v4.0</span>
-                    </div>
-                    <div class="grid md:grid-cols-2 gap-8 items-center">
-                        <div class="border border-cyan-500/30 rounded-lg p-4 bg-black/40 relative">
-                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                <div class="w-32 h-32 border-2 border-dashed border-cyan-400/60 rounded-lg animate-spin" style="animation-duration: 20s;"></div>
-                            </div>
-                            <div class="text-center py-12">
-                                <i class="fa-solid fa-camera-rotate text-4xl text-cyan-400 mb-3 animate-pulse"></i>
-                                <p class="text-sm font-tech text-gray-300">Analisando Geometria & Cores...</p>
-                                <span class="text-xs text-green-400 font-mono mt-2 block">MATCH PRECISÃO: 98.4%</span>
-                            </div>
-                        </div>
-                        <div>
-                            <span class="text-xs font-tech text-cyan-400 uppercase tracking-wider">Resultado Instantâneo</span>
-                            <h3 class="font-tech text-2xl font-bold text-white mt-1 mb-3">Produto Reconhecido</h3>
-                            <ul class="space-y-2 text-sm text-gray-300 font-mono">
-                                <li class="flex justify-between border-b border-gray-800 pb-1"><span>Descrição:</span> <strong class="text-white">Controle Pro Gamer RGB</strong></li>
-                                <li class="flex justify-between border-b border-gray-800 pb-1"><span>Código Interno:</span> <strong class="text-cyan-400">#1019823</strong></li>
-                                <li class="flex justify-between border-b border-gray-800 pb-1"><span>Cód. de Barras:</span> <strong class="text-white">789102938475</strong></li>
-                                <li class="flex justify-between border-b border-gray-800 pb-1"><span>Estoque Atual:</span> <strong class="text-green-400">16 Unidades</strong></li>
-                                <li class="flex justify-between pt-1"><span>Preço de Venda:</span> <strong class="text-cyber-neon font-tech text-lg">R$ 149,90</strong></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+            <div class="showcase-footer">
+              <div>
+                <p class="showcase-title">Jaqueta Corta-Vento Apex 3L</p>
+                <p class="showcase-meta">Poliamida Ripstop &bull; Respirabilidade 10.000g</p>
+              </div>
+              <span class="showcase-price">R$ 349,90</span>
             </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- SEÇÃO O PROBLEMA -->
-    <section class="py-20 bg-cyber-card/40 border-y border-gray-800/80">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="font-tech text-3xl md:text-4xl font-bold text-white uppercase mb-4">
-                    O Caos do Inventário Tradicional <span class="text-red-400">Custa Caro</span>
-                </h2>
-                <p class="text-gray-400 text-base">
-                    Todo dono de estabelecimento sofre com o gargalo dos processos manuais e antigos.
-                </p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-cyber-card p-8 rounded-2xl border border-red-500/20 relative">
-                    <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center text-red-400 text-xl mb-6">
-                        <i class="fa-solid fa-barcode"></i>
-                    </div>
-                    <h3 class="font-tech text-xl font-bold text-white mb-3">Etiquetas Rasgadas ou Sem Código</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Produtos importados, peças a granel ou itens sem código de barras acabam esquecidos no fundo da prateleira, gerando prejuízo invisível.
-                    </p>
-                </div>
-                <div class="bg-cyber-card p-8 rounded-2xl border border-yellow-500/20 relative">
-                    <div class="w-12 h-12 rounded-xl bg-yellow-500/10 flex items-center justify-center text-yellow-400 text-xl mb-6">
-                        <i class="fa-solid fa-clock"></i>
-                    </div>
-                    <h3 class="font-tech text-xl font-bold text-white mb-3">Funcionários Perdidos no Balcão</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Colaboradores novos levam horas procurando descrições em sistemas lentos, atrasando o atendimento e estressando o cliente.
-                    </p>
-                </div>
-                <div class="bg-cyber-card p-8 rounded-2xl border border-red-500/20 relative">
-                    <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center text-red-400 text-xl mb-6">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                    </div>
-                    <h3 class="font-tech text-xl font-bold text-white mb-3">Furos Críticos de Estoque</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Divergências entre o que está no sistema e o que está fisicamente na loja quebram o fluxo de reposição para o Centro de Distribuição.
-                    </p>
-                </div>
-            </div>
+    <!-- Catálogo de Produtos -->
+    <section class="catalog-section" id="catalogo">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">VITRINE DIRETA</span>
+            <h2>Catálogo da Coleção</h2>
+          </div>
+          <p class="section-description">
+            Selecione o tamanho desejado em cada peça, adicione à sacola e envie seu pedido pronto para atendimento imediato.
+          </p>
         </div>
+
+        <!-- Barra de Filtros, Busca e Ordenação -->
+        <div class="catalog-controls reveal" role="region" aria-label="Filtros do catálogo">
+          <div class="category-pills" role="tablist" aria-label="Filtrar por categoria">
+            <button type="button" class="filter-pill active" data-category="todos" role="tab" aria-selected="true">Todos</button>
+            <button type="button" class="filter-pill" data-category="camisetas" role="tab" aria-selected="false">Camisetas</button>
+            <button type="button" class="filter-pill" data-category="jaquetas" role="tab" aria-selected="false">Jaquetas</button>
+            <button type="button" class="filter-pill" data-category="calcas" role="tab" aria-selected="false">Calças</button>
+            <button type="button" class="filter-pill" data-category="acessorios" role="tab" aria-selected="false">Acessórios</button>
+          </div>
+
+          <div class="search-sort-group">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input type="search" id="searchInput" placeholder="Buscar peça ou tecido..." aria-label="Buscar peça ou tecido" />
+            </div>
+
+            <select id="sortSelect" class="sort-select" aria-label="Ordenar produtos">
+              <option value="featured">Ordenar: Destaques</option>
+              <option value="price-asc">Menor Preço</option>
+              <option value="price-desc">Maior Preço</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grid de Produtos -->
+        <div class="products-grid" id="productsGrid" aria-live="polite"></div>
+
+        <!-- Estado Vazio de Busca -->
+        <div class="empty-catalog hidden" id="emptyCatalog">
+          <p>Nenhuma peça encontrada com os filtros atuais.</p>
+          <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Limpar filtros</button>
+        </div>
+      </div>
     </section>
 
-    <!-- SEÇÃO A SOLUÇÃO: IA VISUAL (IA DE FOTO) -->
-    <section id="ia" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div>
-                    <span class="text-xs font-tech text-cyan-400 uppercase tracking-widest block mb-3">TECNOLOGIA PATENTEADA ZACSCAN</span>
-                    <h2 class="font-tech text-3xl md:text-4xl font-bold text-white uppercase mb-6 leading-tight">
-                        Busca por Foto: <br><span class="text-cyber-neon text-glow">Olhou, Achou.</span>
-                    </h2>
-                    <p class="text-gray-300 text-base mb-6 leading-relaxed">
-                        Esqueça a digitação manual. Nossa inteligência artificial analisa cada estrutura tridimensional do objeto: **dimensões, largura, altura, padrões e gama de cores**.
-                    </p>
-                    <ul class="space-y-4 mb-8">
-                        <li class="flex items-start space-x-3">
-                            <i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>
-                            <span class="text-sm text-gray-300"><strong>Porcentagem de Similaridade:</strong> O sistema exibe o grau exato de certeza do produto escaneado.</span>
-                        </li>
-                        <li class="flex items-start space-x-3">
-                            <i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>
-                            <span class="text-sm text-gray-300"><strong>Dossiê Completo na Hora:</strong> Puxa código interno, código de barras, preço atualizado e saldo em estoque.</span>
-                        </li>
-                        <li class="flex items-start space-x-3">
-                            <i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>
-                            <span class="text-sm text-gray-300"><strong>Autoaprendizado:</strong> Novos produtos cadastrados via foto são indexados instantaneamente na sua base local e na nuvem.</span>
-                        </li>
-                    </ul>
-                    <a href="https://wa.me/5521982814880?text=Quero%20testar%20o%20reconhecimento%20por%20foto%20do%20ZacScan" target="_blank" class="inline-flex items-center space-x-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-black font-tech font-bold px-6 py-3.5 rounded-xl hover:opacity-90 transition glow-box">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
-                        <span>QUERO CONHECER ESSA TECNOLOGIA</span>
-                    </a>
-                </div>
-                <div class="bg-cyber-card p-8 rounded-2xl glow-box border border-cyan-500/30 relative overflow-hidden">
-                    <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-                    <div class="font-tech text-sm text-cyan-400 mb-4 flex items-center justify-between">
-                        <span>MODO SCANNER VISUAL</span>
-                        <span class="animate-pulse text-green-400">● ATIVO</span>
-                    </div>
-                    <div class="space-y-4">
-                        <div class="bg-black/50 p-4 rounded-xl border border-gray-800">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs text-gray-400 font-mono">Item Detectado</span>
-                                <span class="text-xs text-green-400 font-mono bg-green-500/10 px-2 py-0.5 rounded">Alta Confiança (99.1%)</span>
-                            </div>
-                            <p class="font-tech text-white font-bold">Perfume Kaiak Aero Masculino 100ml</p>
-                            <div class="mt-3 grid grid-cols-3 gap-2 text-center text-xs font-mono">
-                                <div class="bg-gray-900 p-2 rounded">Cód: 104928</div>
-                                <div class="bg-gray-900 p-2 rounded">Estoque: 24</div>
-                                <div class="bg-gray-900 p-2 rounded text-cyan-400">R$ 129,90</div>
-                            </div>
-                        </div>
-                        <div class="bg-black/30 p-4 rounded-xl border border-gray-800/60 opacity-60">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs text-gray-400 font-mono">Alternativa Compatível</span>
-                                <span class="text-xs text-yellow-400 font-mono bg-yellow-500/10 px-2 py-0.5 rounded">87.5% Match</span>
-                            </div>
-                            <p class="font-tech text-white text-sm">Kaiak Urbe 100ml</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- Diferenciais Técnicos -->
+    <section class="features-section" id="diferenciais">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">POR QUE KOVA</span>
+            <h2>Construção pensada no uso real</h2>
+          </div>
         </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <span class="feature-number">01</span>
+            <h3>Tecidos de Alta Densidade</h3>
+            <p>Malhas penteadas de 240g/m² pré-encolhidas e poliamidas ripstop que mantêm o caimento estruturado mesmo após dezenas de lavagens.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-number">02</span>
+            <h3>Modelagem Ergonômica</h3>
+            <p>Ombros levemente deslocados, recortes articulados nos joelhos e bolsos internos ocultos para celular, chaves e carteira.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-number">03</span>
+            <h3>Primeira Troca por Nossa Conta</h3>
+            <p>Ficou em dúvida entre dois tamanhos? Caso precise ajustar o caimento, cobrimos o frete reverso na sua primeira troca em até 15 dias.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- SEÇÃO MODO REPOSIÇÃO & INVENTÁRIO -->
-    <section id="reposicao" class="py-24 bg-cyber-card/30 border-y border-gray-800">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-xs font-tech text-cyan-400 uppercase tracking-widest block mb-3">GESTÃO INTELIGENTE DE LOJA</span>
-                <h2 class="font-tech text-3xl md:text-4xl font-bold text-white uppercase mb-4">
-                    Modo Reposição & Inventário de Elite
-                </h2>
-                <p class="text-gray-400 text-base">
-                    Organize o estoque da sua loja com agilidade extrema. O operador marca o que está OK por código de barras, código ou escaneamento visual.
-                </p>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-cyber-card p-8 rounded-2xl glow-box border border-gray-800">
-                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-xl mb-6">
-                        <i class="fa-solid fa-file-excel"></i>
-                    </div>
-                    <h3 class="font-tech text-xl font-bold text-white mb-3">Planilhas Organizadas</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Gera automaticamente planilhas estruturadas com separação exata por seções, operadores, locais e divergências de estoque.
-                    </p>
-                </div>
-                <div class="bg-cyber-card p-8 rounded-2xl glow-box border border-gray-800">
-                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-xl mb-6">
-                        <i class="fa-solid fa-file-pdf"></i>
-                    </div>
-                    <h3 class="font-tech text-xl font-bold text-white mb-3">PDFs com Fotos Reais</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Cria relatórios em PDF de reposição prontos para impressão com fotos dos produtos, preços e status detalhados para o operador.
-                    </p>
-                </div>
-                <div class="bg-cyber-card p-8 rounded-2xl glow-box border border-gray-800">
-                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-xl mb-6">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                    </div>
-                    <h3 class="font-tech text-xl font-bold text-white mb-3">Sincronização Híbrida Cloud</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Conectado ao seu servidor local do PC e em tempo real com o Firebase (Nuvem). Seus dados sempre seguros e acessíveis.
-                    </p>
-                </div>
-            </div>
+    <!-- Como Funciona o Checkout via WhatsApp -->
+    <section class="steps-section" id="como-funciona">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">COMPRA SEM FRICÇÃO</span>
+            <h2>Do catálogo ao WhatsApp em 3 passos</h2>
+          </div>
         </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-icon">1</div>
+            <h3>Monte sua sacola</h3>
+            <p>Escolha as peças, confira a tabela de medidas e selecione o tamanho ideal em cada item.</p>
+          </div>
+
+          <div class="step-card reveal">
+            <div class="step-icon">2</div>
+            <h3>Escolha o pagamento</h3>
+            <p>Abra a sacola, informe seu nome, CEP/bairro e selecione Pix (com 5% de desconto) ou cartão.</p>
+          </div>
+
+          <div class="step-card reveal">
+            <div class="step-icon">3</div>
+            <h3>Envie com 1 clique</h3>
+            <p>O resumo completo com SKUs, tamanhos e valores chega formatado no nosso WhatsApp para confirmação imediata.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- SEÇÃO BENEFÍCIOS PARA EMPRESÁRIOS -->
-    <section id="beneficios" class="py-24">
-        <div class="max-w-7xl mx-auto px-6 text-center">
-            <span class="text-xs font-tech text-cyan-400 uppercase tracking-widest block mb-3">VALOR ESTRATÉGICO</span>
-            <h2 class="font-tech text-3xl md:text-5xl font-bold text-white uppercase mb-6">
-                Por que donos de estabelecimentos <br><span class="text-cyber-neon text-glow">estão migrando para o ZacScan?</span>
-            </h2>
-            <p class="max-w-2xl mx-auto text-gray-400 text-base mb-16">
-                Criado por quem entende o ritmo frenético do comércio. Mais velocidade, zero perda de mercadorias e controle absoluto na palma da mão.
-            </p>
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
-                <div class="bg-cyber-card p-6 rounded-xl border border-gray-800">
-                    <div class="text-cyan-400 font-tech text-3xl font-bold mb-2">01</div>
-                    <h4 class="font-tech text-white font-bold mb-2">Redução de Quebras</h4>
-                    <p class="text-xs text-gray-400">Identificação imediata de itens sem giro ou perdidos no inventário físico.</p>
-                </div>
-                <div class="bg-cyber-card p-6 rounded-xl border border-gray-800">
-                    <div class="text-cyan-400 font-tech text-3xl font-bold mb-2">02</div>
-                    <h4 class="font-tech text-white font-bold mb-2">Agilidade no Caixa</h4>
-                    <p class="text-xs text-gray-400">Atendimento ultra-rápido mesmo quando o produto perdeu a etiqueta de código de barras.</p>
-                </div>
-                <div class="bg-cyber-card p-6 rounded-xl border border-gray-800">
-                    <div class="text-cyan-400 font-tech text-3xl font-bold mb-2">03</div>
-                    <h4 class="font-tech text-white font-bold mb-2">Treinamento Zero</h4>
-                    <p class="text-xs text-gray-400">Interface intuitiva estilo Jarvis. Qualquer novo funcionário opera em menos de 5 minutos.</p>
-                </div>
-                <div class="bg-cyber-card p-6 rounded-xl border border-gray-800">
-                    <div class="text-cyan-400 font-tech text-3xl font-bold mb-2">04</div>
-                    <h4 class="font-tech text-white font-bold mb-2">Automação Completa</h4>
-                    <p class="text-xs text-gray-400">Integração com impressoras locais, planilhas de contagem e robôs de envio de pedidos.</p>
-                </div>
-            </div>
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">ATENDIMENTO DIRETO</span>
+            <h2>Perguntas Frequentes</h2>
+          </div>
         </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Como funciona o envio e qual o prazo de entrega?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Todos os pedidos confirmados até as 14h são despachados no mesmo dia útil via transportadora expressa ou Correios (SEDEX/PAC). Assim que o pedido é fechado no WhatsApp, você recebe o código de rastreio ativo.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Como funciona o desconto de 5% no Pix?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Ao selecionar "Pix (5% de desconto)" no fechamento da sacola, o sistema recalcula o valor final automaticamente e já inclui o desconto na mensagem enviada ao consultor.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Posso trocar caso o tamanho não sirva?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Sim. Você tem até 15 dias corridos após o recebimento para solicitar a troca por outro tamanho ou modelo. A primeira etiqueta de envio reverso é totalmente gratuita.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>As camisetas encolhem após a primeira lavagem?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Não. Todas as malhas passam por processo industrial de pré-encolhimento e amaciamento antes do corte, garantindo estabilidade dimensional desde o primeiro uso.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <!-- CALL TO ACTION FINAL -->
-    <section class="py-20 bg-gradient-to-t from-cyan-950/40 to-transparent">
-        <div class="max-w-5xl mx-auto px-6 text-center bg-cyber-card border border-cyan-500/40 rounded-3xl p-10 md:p-16 glow-box relative overflow-hidden">
-            <div class="absolute inset-0 bg-grid opacity-20 pointer-events-none"></div>
-            <h2 class="font-tech text-3xl md:text-4xl font-bold text-white uppercase mb-4 relative z-10">
-                Pronto para Elevar o seu Negócio ao Nível Tecnológico do Futuro?
-            </h2>
-            <p class="text-gray-300 text-base max-w-2xl mx-auto mb-8 relative z-10">
-                Fale diretamente com nossa equipe comercial pelo WhatsApp e descubra como implantar o ZacScan no seu estabelecimento hoje mesmo.
-            </p>
-            <a href="https://wa.me/5521982814880?text=Olá,%20quero%20implantar%20o%20ZacScan%20no%20meu%20estabelecimento." target="_blank" class="inline-flex items-center space-x-3 bg-cyber-neon text-gray-950 font-tech font-bold px-8 py-4 rounded-xl text-lg hover:bg-white transition glow-box relative z-10">
-                <i class="fa-brands fa-whatsapp text-2xl"></i>
-                <span>FALAR NO WHATSAPP (21 98281-4880)</span>
-            </a>
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand-logo">KOVA<span class="accent-dot">.</span></a>
+        <p>Vestuário urbano técnico e acessórios essenciais produzidos em lotes controlados no Brasil.</p>
+        <span class="mono-tag">ATENDIMENTO: SEG A SÁB &bull; 09H ÀS 19H</span>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navegação</h4>
+        <a href="#catalogo">Catálogo Completo</a>
+        <a href="#diferenciais">Engenharia Têxtil</a>
+        <a href="#como-funciona">Como Comprar</a>
+        <a href="#faq">Trocas e Prazos</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Categorias</h4>
+        <a href="#catalogo" data-footer-cat="camisetas">Camisetas Heavyweight</a>
+        <a href="#catalogo" data-footer-cat="jaquetas">Jaquetas Corta-Vento</a>
+        <a href="#catalogo" data-footer-cat="calcas">Calças Cargo</a>
+        <a href="#catalogo" data-footer-cat="acessorios">Acessórios EDC</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 KOVA Studio Comércio de Vestuário Ltda. Todos os direitos reservados.</p>
+      <p class="mono-tag">CNPJ 48.912.340/0001-72</p>
+    </div>
+  </footer>
+
+  <!-- Backdrop Global -->
+  <div class="backdrop hidden" id="globalBackdrop" aria-hidden="true"></div>
+
+  <!-- Drawer Lateral do Carrinho -->
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 id="cartDrawerTitle">Sua Sacola</h2>
+        <span class="drawer-subtitle" id="drawerItemCountText">0 itens selecionados</span>
+      </div>
+      <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="Fechar sacola">&times;</button>
+    </div>
+
+    <!-- Barra de Frete Grátis -->
+    <div class="shipping-meter">
+      <p id="shippingMessage">Adicione <strong>R$ 299,00</strong> para ganhar <strong>Frete Grátis</strong></p>
+      <div class="shipping-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="shippingProgressBar">
+        <div class="shipping-fill" id="shippingFill"></div>
+      </div>
+    </div>
+
+    <!-- Lista de Itens no Carrinho -->
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <!-- Rodapé do Carrinho + Checkout WhatsApp -->
+    <div class="drawer-footer" id="drawerFooter">
+      <form id="whatsappCheckoutForm" class="checkout-form" novalidate>
+        <div class="form-row">
+          <label for="customerName">Seu Nome *</label>
+          <input type="text" id="customerName" placeholder="Ex.: Lucas Andrade" required />
         </div>
-    </section>
 
-    <!-- FOOTER -->
-    <footer class="py-10 border-t border-gray-800 bg-black/40 text-center text-xs text-gray-500">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="flex items-center space-x-2">
-                <span class="font-tech font-bold text-white">ZAC<span class="text-cyber-neon">SCAN</span></span>
-                <span>&copy; 2026 Todos os direitos reservados.</span>
-            </div>
-            <div>
-                <p>Contato Comercial: <strong class="text-gray-300">(21) 98281-4880</strong></p>
-            </div>
+        <div class="form-row-split">
+          <div class="form-row">
+            <label for="customerLocation">Bairro / CEP *</label>
+            <input type="text" id="customerLocation" placeholder="Ex.: Tijuca - 20520-050" required />
+          </div>
+
+          <div class="form-row">
+            <label for="paymentMethod">Pagamento</label>
+            <select id="paymentMethod">
+              <option value="Pix (5% OFF)">Pix (5% OFF)</option>
+              <option value="Cartão de Crédito">Cartão de Crédito</option>
+              <option value="Link de Pagamento">Link de Pagamento</option>
+            </select>
+          </div>
         </div>
-    </footer>
 
+        <div class="form-row">
+          <label for="orderNotes">Observação (opcional)</label>
+          <input type="text" id="orderNotes" placeholder="Ex.: Preferência de entrega à tarde" />
+        </div>
+
+        <p class="form-error hidden" id="checkoutError" role="alert"></p>
+
+        <div class="totals-box">
+          <div class="total-line">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">R$ 0,00</span>
+          </div>
+          <div class="total-line discount-line" id="discountRow">
+            <span>Desconto Pix (5%)</span>
+            <span id="cartDiscount">- R$ 0,00</span>
+          </div>
+          <div class="total-line">
+            <span>Frete estimado</span>
+            <span id="cartShippingLabel">A calcular</span>
+          </div>
+          <div class="total-line grand-total">
+            <span>Total Final</span>
+            <span id="cartGrandTotal">R$ 0,00</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-whatsapp" id="sendWhatsappBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.5.08-1.14.11-1.84-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.03.9 2.18.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.35.08.12.08.71-.16 1.39Z"/>
+          </svg>
+          Finalizar Pedido no WhatsApp
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Modal de Visualização Rápida (Quick View) -->
+  <div class="product-modal hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle" aria-hidden="true">
+    <div class="modal-card">
+      <button type="button" class="icon-close-btn modal-close" id="closeModalBtn" aria-label="Fechar detalhes">&times;</button>
+      <div class="modal-grid" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastNotification" role="status" aria-live="polite"></div>
+
+  <script src="src/main.js"></script>
 </body>
 </html>
